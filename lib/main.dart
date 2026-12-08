@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: SizedBox(
             width: double.infinity,
-            height: 30,
+            height: 35,
             child: ColoredBox(color: Color(0xFF121212)),
           ),
         ),
