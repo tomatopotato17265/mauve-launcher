@@ -1,6 +1,20 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:window_manager/window_manager.dart';
 
-void main() {
+const double titleBarHeight = 35;
+const Color titleBarColor = Color(0xFF121212);
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await windowManager.ensureInitialized();
+
+  const options = WindowOptions(titleBarStyle: TitleBarStyle.hidden);
+  await windowManager.waitUntilReadyToShow(options, () async {
+    await windowManager.show();
+    await windowManager.focus();
+  });
+
   runApp(const MyApp());
 }
 
@@ -9,19 +23,39 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Mauve Launcher',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
+      // resize edges for a frameless window
+      builder: Platform.isMacOS ? null : VirtualWindowFrameInit(),
+      home: const Scaffold(
         backgroundColor: Colors.black,
         body: Align(
           alignment: Alignment.topCenter,
-          child: SizedBox(
-            width: double.infinity,
-            height: 35,
-            child: ColoredBox(color: Color(0xFF121212)),
-          ),
+          child: TitleBar()
         ),
+      ),
+    );
+  }
+}
+
+class TitleBar extends StatelessWidget {
+  const TitleBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: titleBarHeight,
+      child: ColoredBox(
+        color: titleBarColor,
+        // draw custom window controls on windows and linux
+        child: Platform.isMacOS
+            ? const DragToMoveArea(child: SizedBox.expand())
+            : const WindowCaption(
+                brightness: Brightness.dark,
+                backgroundColor: titleBarColor,
+              ),
       ),
     );
   }
