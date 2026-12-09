@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 
-const double titleBarHeight = 35;
+const double titleBarHeight = 40;
 const Color titleBarColor = Color(0xFF121212);
 
 Future<void> main() async {
